@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Micro_5, Space_Grotesk } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import "@/components/draft/figma-page.css";
 import "./globals.css";
 
@@ -65,7 +66,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${spaceGrotesk.variable} ${micro5.variable}`}>
-      <body>{children}</body>
+      <body>
+        {children}
+        <Analytics />
+      </body>
     </html>
   );
 }
